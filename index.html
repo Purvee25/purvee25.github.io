@@ -537,6 +537,10 @@
           <div class="case-body">
             <p>Tens of millions of people are <em>thin-file</em>: too little credit history for a conventional score to rate them, despite showing strong behavioural signals of reliability. This tests whether adding those signals produces fairer and more accurate decisions than a traditional score alone.</p>
             <p>Benchmarked logistic regression, random forest and XGBoost across both feature sets. Adding payment consistency, income volatility and debt trend lifted <strong>AUC-PR from 0.51 to 0.66</strong> — and the winner was plain logistic regression, not the gradient booster, which is worth saying out loud. SHAP attributions make every decision auditable, and the central artifact is the <strong>decision flip</strong>: applicants a traditional model rejects but the behavioural model approves.</p>
+            <p class="pivot">
+              <span class="pivot-label">Why the quoted number is the lower one</span>
+              A simpler single-split pipeline in the same repo reports <strong>0.67</strong>, and I don't quote it. It selects its best model on the very split it then reports, which flatters the result. The number above comes from the pipeline with stratified K-fold CV, a tuned operating threshold, probability calibration, and <strong>a test set left untouched during selection</strong>. It scores lower because it earned it.
+            </p>
             <p>Served through an authenticated FastAPI scoring API, consumed by both a Streamlit analyst app and a React + Three.js visualisation. Trained on synthetic data and labelled throughout as a prototype — it is not validated for production lending decisions, and the app says so.</p>
             <div class="stack">
               <span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Three.js</span><span class="chip">Docker</span>
@@ -551,11 +555,12 @@
               <span class="delta-from">0.51</span><span class="delta-arrow">→</span><span class="delta-to">0.66</span>
             </div>
             <div class="track"><div class="track-ghost" style="width:50.9%"></div><div class="track-fill" style="width:66.0%"></div></div>
-            <div class="track-note">held-out split · ~22% default rate</div>
+            <div class="track-note">K-fold CV · calibrated · ~22% default rate</div>
           </div>
           <div class="facts">
             <div class="fact"><span class="fact-k">Models compared</span><span class="fact-v">LogReg · RF · XGBoost</span></div>
             <div class="fact"><span class="fact-k">Best of set</span><span class="fact-v">Logistic Regression</span></div>
+            <div class="fact"><span class="fact-k">Selection</span><span class="fact-v">test set untouched</span></div>
             <div class="fact"><span class="fact-k">Added features</span><span class="fact-v">payment consistency<br>income volatility<br>debt trend</span></div>
             <div class="fact"><span class="fact-k">Explainability</span><span class="fact-v">SHAP, per decision</span></div>
             <div class="fact"><span class="fact-k">Data</span><span class="fact-v">synthetic — prototype</span></div>
