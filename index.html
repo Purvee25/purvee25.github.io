@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI/ML engineering student. Dependency-abandonment forecasting, a self-critiquing data-analyst agent, and adversarial KYC stress testing — 391 tests green, every figure reproducible from source.">
+<meta name="author" content="Purvee Singh">
+<link rel="canonical" href="https://purvee25.github.io/">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Purvee Singh">
+<meta property="og:title" content="Purvee Singh — AI/ML Engineer">
+<meta property="og:description" content="AI/ML engineering student. Dependency-abandonment forecasting, a self-critiquing data-analyst agent, and adversarial KYC stress testing — 391 tests green, every figure reproducible from source.">
+<meta property="og:url" content="https://purvee25.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Purvee Singh — AI/ML Engineer">
+<meta name="twitter:description" content="AI/ML engineering student. Dependency-abandonment forecasting, a self-critiquing data-analyst agent, and adversarial KYC stress testing — 391 tests green, every figure reproducible from source.">
+
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1F2F0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%89%3C/text%3E%3C/svg%3E">
+
+<title>Purvee Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+<style>
+  :root {
+    --ground:      #F1F2F0;
+    --surface:     #FBFBFA;
+    --sunk:        #E9EAE7;
+    --ink:         #13161A;
+    --ink-soft:    #3C424A;
+    --muted:       #6A7078;
+    --faint:       #9AA0A6;
+    --rule:        #D6D8D4;
+    --rule-soft:   #E4E5E2;
+    --accent:      #B4530C;
+    --accent-soft: #EBDACA;
+    --good:        #2C6B4B;
+    --good-soft:   #CBDED3;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body:    "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    --measure: 64ch;
+    --shell: 1140px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #111316;
+      --surface:     #191C20;
+      --sunk:        #0C0E10;
+      --ink:         #EEEDE9;
+      --ink-soft:    #C3C5C3;
+      --muted:       #8B9097;
+      --faint:       #6B7076;
+      --rule:        #2A2E33;
+      --rule-soft:   #21252A;
+      --accent:      #E28C48;
+      --accent-soft: #3B2B1C;
+      --good:        #6DBC92;
+      --good-soft:   #1C3128;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #111316;
+    --surface:     #191C20;
+    --sunk:        #0C0E10;
+    --ink:         #EEEDE9;
+    --ink-soft:    #C3C5C3;
+    --muted:       #8B9097;
+    --faint:       #6B7076;
+    --rule:        #2A2E33;
+    --rule-soft:   #21252A;
+    --accent:      #E28C48;
+    --accent-soft: #3B2B1C;
+    --good:        #6DBC92;
+    --good-soft:   #1C3128;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell { max-width: var(--shell); margin: 0 auto; padding: 0 34px; }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+  code { font-family: var(--mono); font-size: 0.88em; background: var(--sunk); padding: 1px 4px; border-radius: 2px; }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead { padding: 88px 0 0; }
+  .masthead-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 68px; align-items: end;
+    padding-bottom: 52px;
+  }
+  .name {
+    font-size: clamp(48px, 7.4vw, 88px);
+    font-weight: 800; line-height: 0.92; letter-spacing: -0.04em;
+  }
+  .thesis {
+    margin-top: 28px; font-size: 21px; line-height: 1.5;
+    color: var(--ink-soft); max-width: 33ch;
+  }
+  .thesis em {
+    font-style: normal; color: var(--ink);
+    box-shadow: inset 0 -0.4em 0 var(--accent-soft);
+  }
+
+  .id-card { display: flex; flex-direction: column; font-family: var(--mono); font-size: 13px; }
+  .id-row {
+    display: grid; grid-template-columns: 76px 1fr; gap: 14px;
+    padding: 11px 0; border-bottom: 1px solid var(--rule-soft);
+  }
+  .id-row:first-child { padding-top: 0; }
+  .id-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .id-key { color: var(--faint); text-transform: uppercase; font-size: 10px; letter-spacing: 0.12em; padding-top: 4px; }
+  .id-val { color: var(--ink); line-height: 1.5; }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: var(--good); }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); flex: none; }
+
+  /* ---------- verification ledger ---------- */
+
+  .ledger {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 0 22px;
+    display: grid;
+    grid-template-columns: auto repeat(5, minmax(0, 1fr));
+    gap: 28px;
+    align-items: end;
+  }
+  .ledger-head { display: flex; flex-direction: column; gap: 4px; padding-right: 12px; }
+  .ledger-total {
+    font-family: var(--display); font-size: 34px; font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1; color: var(--good);
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger-caption { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .ledger-cell { display: flex; flex-direction: column; gap: 5px; font-family: var(--mono); }
+  .ledger-n { font-size: 17px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ledger-n::after { content: " ✓"; color: var(--good); font-size: 12px; }
+  .ledger-repo { font-size: 10.5px; color: var(--muted); letter-spacing: 0.02em; }
+
+  /* ---------- sections ---------- */
+
+  section { padding: 74px 0; border-bottom: 1px solid var(--rule); }
+  .section-head { margin-bottom: 46px; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .section-head h2 {
+    font-size: 12px; font-weight: 600; font-family: var(--mono);
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .section-note { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+
+  /* ---------- method ---------- */
+
+  .method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .method-item { background: var(--ground); padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .method-item h3 { font-size: 19px; font-weight: 600; line-height: 1.24; }
+  .method-item p { margin: 0; font-size: 15.5px; line-height: 1.56; color: var(--ink-soft); }
+  .method-src { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--accent); }
+
+  /* ---------- case records ---------- */
+
+  .case {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 68px; padding: 50px 0; border-top: 1px solid var(--rule-soft); align-items: start;
+  }
+  .case:first-child { border-top: 0; padding-top: 0; }
+
+  .case-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .case-title { font-size: 31px; font-weight: 700; line-height: 1.08; letter-spacing: -0.028em; }
+  .case-title a { color: inherit; text-decoration: none; }
+  .case-title a:hover { color: var(--accent); }
+
+  .verified {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--good); border: 1px solid var(--good-soft); background: var(--good-soft);
+    padding: 3px 8px; border-radius: 2px; white-space: nowrap;
+  }
+  :root[data-theme="dark"] .verified,
+  :root:not([data-theme="light"]) .verified { border-color: var(--good-soft); }
+
+  .case-kicker { margin-top: 10px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--muted); }
+  .case-body { margin-top: 20px; display: flex; flex-direction: column; gap: 15px; }
+  .case-body p { margin: 0; max-width: var(--measure); color: var(--ink-soft); }
+  .case-body p strong { color: var(--ink); font-weight: 600; }
+
+  .pivot { border-left: 2px solid var(--accent); padding: 3px 0 3px 18px; color: var(--ink) !important; }
+  .pivot .pivot-label {
+    display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+  }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chip {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    border: 1px solid var(--rule); border-radius: 2px; padding: 3px 8px; white-space: nowrap;
+  }
+
+  /* readout */
+
+  .readout {
+    background: var(--surface); border: 1px solid var(--rule);
+    padding: 22px; display: flex; flex-direction: column; gap: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  .readout-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  .delta { display: flex; flex-direction: column; gap: 9px; }
+  .delta-metric { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); }
+  .delta-nums { display: flex; align-items: baseline; gap: 10px; font-family: var(--mono); }
+  .delta-from { font-size: 19px; color: var(--faint); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .delta-arrow { color: var(--faint); font-size: 13px; }
+  .delta-to { font-size: 31px; font-weight: 700; color: var(--good); letter-spacing: -0.025em; }
+
+  .track { position: relative; height: 5px; background: var(--sunk); overflow: hidden; }
+  .track-ghost, .track-fill { position: absolute; inset: 0 auto 0 0; width: 0; }
+  .track-ghost { background: var(--faint); opacity: 0.5; }
+  .track-fill { background: var(--good); }
+  .track-note { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+
+  .facts { display: flex; flex-direction: column; }
+  .fact {
+    display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: baseline;
+    font-family: var(--mono); font-size: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule-soft);
+  }
+  .fact:first-child { padding-top: 0; }
+  .fact:last-child { border-bottom: 0; padding-bottom: 0; }
+  .fact-k { color: var(--muted); }
+  .fact-v { color: var(--ink); font-weight: 500; text-align: right; line-height: 1.45; }
+  .fact-v .win { color: var(--good); }
+  .fact-v .loss { color: var(--accent); }
+
+  .repo { font-family: var(--mono); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ---------- secondary ---------- */
+
+  .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .more-item { background: var(--ground); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .more-item h3 { font-size: 17px; font-weight: 600; }
+  .more-item p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+  .more-meta { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- reproduce ---------- */
+
+  .repro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 68px; align-items: start; }
+  .repro-copy p { margin: 0 0 14px; color: var(--ink-soft); max-width: var(--measure); }
+  .repro-copy p:last-child { margin-bottom: 0; }
+  .term {
+    background: var(--sunk); border: 1px solid var(--rule);
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.85;
+    padding: 20px 22px; overflow-x: auto; color: var(--ink-soft);
+  }
+  .term .c { color: var(--faint); }
+  .term .ok { color: var(--good); }
+
+  /* ---------- entries ---------- */
+
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 68px; align-items: start; }
+  .entry { padding: 22px 0; border-top: 1px solid var(--rule-soft); }
+  .entry:first-of-type { border-top: 0; padding-top: 0; }
+  .entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
+  .entry-head h3 { font-size: 18px; font-weight: 600; }
+  .entry-when { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .entry-org { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 5px; }
+  .entry ul { margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+  .entry li { color: var(--ink-soft); font-size: 16px; line-height: 1.55; }
+
+  .skills { display: flex; flex-direction: column; gap: 18px; }
+  .skill-group { display: flex; flex-direction: column; gap: 7px; }
+  .skill-list { font-family: var(--mono); font-size: 12.5px; line-height: 1.75; color: var(--ink-soft); }
+
+  /* ---------- contact ---------- */
+
+  .contact { border-bottom: 0; padding-bottom: 92px; }
+  .contact-inner { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 68px; align-items: end; }
+  .contact h2 {
+    font-family: var(--display); font-size: clamp(30px, 4.4vw, 48px); font-weight: 700;
+    letter-spacing: -0.033em; line-height: 1.04; text-transform: none; color: var(--ink); max-width: 19ch;
+  }
+  .contact-note { margin-top: 20px; color: var(--ink-soft); max-width: 46ch; }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-link {
+    font-family: var(--mono); font-size: 14px; display: flex; justify-content: space-between;
+    align-items: baseline; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rule);
+    text-decoration: none; color: var(--ink);
+  }
+  .contact-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .contact-link span:last-child { color: var(--faint); font-size: 10px; letter-spacing: 0.12em; }
+  .contact-link:hover span:last-child { color: var(--accent); }
+
+  .colophon {
+    padding-top: 28px; font-family: var(--mono); font-size: 11px; color: var(--faint);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  @media (max-width: 1020px) {
+    .ledger { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .ledger-head { grid-column: 1 / -1; }
+  }
+  @media (max-width: 900px) {
+    .masthead-grid, .case, .two-col, .contact-inner, .repro { grid-template-columns: 1fr; gap: 34px; }
+    .method, .more { grid-template-columns: 1fr; }
+    .masthead { padding-top: 58px; }
+    .shell { padding: 0 22px; }
+    body { font-size: 16.5px; }
+    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track-ghost, .track-fill { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell">
+    <div class="masthead-grid">
+      <div>
+        <h1 class="name">Purvee<br>Singh</h1>
+        <p class="thesis">I build ML systems and then try to <em>break my own results</em> before anyone else can.</p>
+      </div>
+      <div class="id-card">
+        <div class="id-row">
+          <div class="id-key">Status</div>
+          <div class="id-val"><span class="status"><span class="status-dot"></span>Open to remote AI/ML roles</span></div>
+        </div>
+        <div class="id-row">
+          <div class="id-key">Studying</div>
+          <div class="id-val">B.Tech CSE — AI &amp; ML<br>SRM Institute, 2027 · CGPA 9.07</div>
+        </div>
+        <div class="id-row">
+          <div class="id-key">Based</div>
+          <div class="id-val">India · remote-first</div>
+        </div>
+        <div class="id-row">
+          <div class="id-key">Code</div>
+          <div class="id-val"><a href="https://github.com/Purvee25">github.com/Purvee25</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <div class="ledger-total">391</div>
+        <div class="ledger-caption">Tests green<br>23 Aug 2026</div>
+      </div>
+      <div class="ledger-cell"><span class="ledger-n">150</span><span class="ledger-repo">driftlogg</span></div>
+      <div class="ledger-cell"><span class="ledger-n">102</span><span class="ledger-repo">data-analyst-agent</span></div>
+      <div class="ledger-cell"><span class="ledger-n">59</span><span class="ledger-repo">code-review-bot</span></div>
+      <div class="ledger-cell"><span class="ledger-n">50</span><span class="ledger-repo">credit-risk-engine</span></div>
+      <div class="ledger-cell"><span class="ledger-n">30</span><span class="ledger-repo">flashqueue</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="shell">
+    <div class="section-head"><h2>How I work</h2></div>
+    <div class="method">
+      <div class="method-item">
+        <h3>A good score is a hypothesis, not a result</h3>
+        <p>My first abandonment model scored PR-AUC 0.052. The fault turned out to be in the label, not the model — and I proved that with an error analysis before touching a single hyperparameter.</p>
+        <p class="method-src">→ DriftLogg</p>
+      </div>
+      <div class="method-item">
+        <h3>Assume the model is cheating until you've checked</h3>
+        <p>When popularity features ranked high, I ran two controls — dropping them, then matched downsampling — to separate real signal from a sampling artefact. It cost 0.009 ROC-AUC. Worth knowing for certain.</p>
+        <p class="method-src">→ DriftLogg</p>
+      </div>
+      <div class="method-item">
+        <h3>Report the failure boundary, not the flattering number</h3>
+        <p>A single accuracy figure hides where a system breaks. I build the adversarial grid that finds the breaking point, chart it, and publish the attack class where a naive baseline still beats me.</p>
+        <p class="method-src">→ StressKYC</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <span class="section-note">every figure below regenerated from source, 23 Aug 2026</span>
+    </div>
+
+    <div class="cases">
+
+      <!-- DriftLogg -->
+      <article class="case">
+        <div>
+          <div class="case-head">
+            <h3 class="case-title"><a href="https://github.com/Purvee25/driftlogg-dependency-risk">DriftLogg</a></h3>
+            <span class="verified">150 tests · API live</span>
+          </div>
+          <p class="case-kicker">Dependency abandonment forecasting · ships as a CI gate</p>
+          <div class="case-body">
+            <p>Predicts which of your open-source dependencies will go silent in the next 90 days — before the security patches quietly stop arriving. Abandonment isn't sudden: commit velocity falls, issue response slows to never, contributors drop to one. The model learns that decay pattern from packages that already died.</p>
+            <p class="pivot">
+              <span class="pivot-label">The turn</span>
+              I labelled on GitHub's <code>archived</code> flag — explicit, dated, machine-readable, seemingly ideal. It scored <strong>PR-AUC 0.052, with precision@20 of zero</strong>. Error analysis found the median archived package had <strong>already been silent for over a year</strong> before anyone archived it. Archiving isn't death, it's paperwork — and activity signals can't forecast paperwork. The top-scoring "false positives" were all genuinely dead: the model was right and the ground truth was wrong. Relabelling on sustained silence took it to <strong>0.762</strong>.
+            </p>
+            <p>Every feature is computed behind an <code>as_of</code> cutoff through a single chokepoint, with tests asserting that adding future data changes nothing. Ships as a composite GitHub Action that annotates the diff and scores only what a branch <em>adds</em> — a check that always fails gets disabled rather than heeded.</p>
+            <div class="stack">
+              <span class="chip">LightGBM</span><span class="chip">pandas</span><span class="chip">FastAPI</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span><span class="chip">pydantic-settings</span>
+            </div>
+          </div>
+        </div>
+        <aside class="readout">
+          <div class="delta">
+            <div class="readout-label">After the label fix</div>
+            <div class="delta-metric">PR-AUC</div>
+            <div class="delta-nums">
+              <span class="delta-from">0.052</span><span class="delta-arrow">→</span><span class="delta-to">0.762</span>
+            </div>
+            <div class="track"><div class="track-ghost" style="width:5.2%"></div><div class="track-fill" style="width:76.2%"></div></div>
+            <div class="track-note">precision@20 · 0.000 → 1.000</div>
+          </div>
+          <div class="facts">
+            <div class="fact"><span class="fact-k">Popularity-matched</span><span class="fact-v">0.843 PR-AUC</span></div>
+            <div class="fact"><span class="fact-k">ROC-AUC</span><span class="fact-v">0.858</span></div>
+            <div class="fact"><span class="fact-k">Dataset</span><span class="fact-v">1,875 repos · 7,330 rows</span></div>
+            <div class="fact"><span class="fact-k">Split</span><span class="fact-v">temporal · 0 leaks</span></div>
+            <div class="fact"><span class="fact-k">Live service</span><span class="fact-v"><span class="win">model loaded</span></span></div>
+          </div>
+          <a class="repo" href="https://github.com/Purvee25/driftlogg-dependency-risk">↗ driftlogg-dependency-risk</a>
+        </aside>
+      </article>
+
+      <!-- Data analyst agent -->
+      <article class="case">
+        <div>
+          <div class="case-head">
+            <h3 class="case-title"><a href="https://github.com/Purvee25/data-analyst-agent">Autonomous Data Analyst</a></h3>
+            <span class="verified">102 tests</span>
+          </div>
+          <p class="case-kicker">Two-agent pipeline with a critic that rejects its own findings</p>
+          <div class="case-body">
+            <p>Give it a messy CSV and it cleans the data, investigates it unprompted, and surfaces candidate insights as structured JSON. Most AI data tools stop there.</p>
+            <p class="pivot">
+              <span class="pivot-label">The design decision</span>
+              A <strong>second, independent model call</strong> reviews every candidate for sample size, correlation-vs-causation, cherry-picked timeframes, and whether the cited numbers actually appear in the data. Weak claims are downgraded or rejected before the user ever sees them. Each surviving insight carries a confidence score and the critic's reasoning.
+            </p>
+            <p>The model never sees the full dataset and never supplies executable code — it receives a compact statistical summary and returns schema-constrained JSON, while pandas computes every aggregation from the real data. The model decides <em>what</em> is worth showing, never <em>how</em> it is computed. Real-world actions run through a local MCP server behind an explicit human confirm, with the destination address as server-side config the model can't see or change.</p>
+            <p>One environment variable swaps the whole pipeline from Claude to a local Ollama model — and <code>/api/health</code> reports which engine is live, so it never falsely claims "Powered by Claude" on a local run.</p>
+            <div class="stack">
+              <span class="chip">Claude API</span><span class="chip">Ollama</span><span class="chip">MCP</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Docker</span>
+            </div>
+          </div>
+        </div>
+        <aside class="readout">
+          <div class="facts">
+            <div class="fact"><span class="fact-k">Model calls / run</span><span class="fact-v">2 — insight + critic</span></div>
+            <div class="fact"><span class="fact-k">Test suite</span><span class="fact-v"><span class="win">102 passing</span><br>fully mocked</span></div>
+            <div class="fact"><span class="fact-k">CI</span><span class="fact-v">every push</span></div>
+            <div class="fact"><span class="fact-k">Guardrails</span><span class="fact-v">upload size · row cap<br>destructive-op block<br>rate limit · CORS</span></div>
+            <div class="fact"><span class="fact-k">Observability</span><span class="fact-v">structured logs<br>→ /api/metrics</span></div>
+            <div class="fact"><span class="fact-k">Cost to run</span><span class="fact-v">$0 in local mode</span></div>
+          </div>
+          <a class="repo" href="https://github.com/Purvee25/data-analyst-agent">↗ data-analyst-agent</a>
+        </aside>
+      </article>
+
+      <!-- StressKYC -->
+      <article class="case">
+        <div>
+          <div class="case-head">
+            <h3 class="case-title"><a href="https://github.com/Purvee25/stresskyc">StressKYC</a></h3>
+            <span class="verified">runs end to end</span>
+          </div>
+          <p class="case-kicker">Cross-document identity consistency + adversarial stress harness</p>
+          <div class="case-body">
+            <p>Most KYC systems verify one document at a time: is this ID real, is this face live? StressKYC asks the harder question — given several documents claiming to describe <em>one person</em>, are they mutually consistent?</p>
+            <p>That matters because single-document checks miss a whole class of real fraud. A genuine ID, a real selfie of a similar-looking accomplice, and a supporting doc with a one-character altered address each pass an isolated check while being jointly fraudulent. The signal lives in the <strong>relationships between documents</strong>, which per-document pipelines throw away.</p>
+            <p class="pivot">
+              <span class="pivot-label">What the project actually is</span>
+              The differentiator isn't the verifier — it's the <strong>adversarial harness that charts the verifier's own failure boundary</strong>. Accuracy against attack subtlety, across 520 mutated identity sets, instead of one flattering headline number. It also publishes where the engine <em>loses</em>: on plain text edits a naive baseline still scores 100% against my 80%.
+            </p>
+            <div class="stack">
+              <span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">calibration</span><span class="chip">matplotlib</span><span class="chip">synthetic data</span>
+            </div>
+          </div>
+        </div>
+        <aside class="readout">
+          <div class="delta">
+            <div class="readout-label">Adversarial set · n=520</div>
+            <div class="delta-metric">Accuracy vs. naive baseline</div>
+            <div class="delta-nums">
+              <span class="delta-from">44.2%</span><span class="delta-arrow">→</span><span class="delta-to">76.9%</span>
+            </div>
+            <div class="track"><div class="track-ghost" style="width:44.2%"></div><div class="track-fill" style="width:76.9%"></div></div>
+            <div class="track-note">precision 100% · recall 70.0%</div>
+          </div>
+          <div class="facts">
+            <div class="fact"><span class="fact-k">Held-out (n=60)</span><span class="fact-v">88.3% vs 63.3%</span></div>
+            <div class="fact"><span class="fact-k">Doppelgänger</span><span class="fact-v"><span class="win">60% vs 15%</span></span></div>
+            <div class="fact"><span class="fact-k">Format drift</span><span class="fact-v"><span class="win">100% vs 0%</span></span></div>
+            <div class="fact"><span class="fact-k">Text edit</span><span class="fact-v"><span class="loss">80% vs 100%</span></span></div>
+            <div class="fact"><span class="fact-k">Output</span><span class="fact-v">verdict + reasons +<br>calibrated confidence</span></div>
+          </div>
+          <a class="repo" href="https://github.com/Purvee25/stresskyc">↗ stresskyc</a>
+        </aside>
+      </article>
+
+      <!-- Credit risk -->
+      <article class="case">
+        <div>
+          <div class="case-head">
+            <h3 class="case-title"><a href="https://github.com/Purvee25/credit-risk-engine">Credit Risk Decision Engine</a></h3>
+            <span class="verified">50 tests · API live</span>
+          </div>
+          <p class="case-kicker">Thin-file lending · explainable scoring · three surfaces, one core</p>
+          <div class="case-body">
+            <p>Tens of millions of people are <em>thin-file</em>: too little credit history for a conventional score to rate them, despite showing strong behavioural signals of reliability. This tests whether adding those signals produces fairer and more accurate decisions than a traditional score alone.</p>
+            <p>Benchmarked logistic regression, random forest and XGBoost across both feature sets. Adding payment consistency, income volatility and debt trend lifted <strong>AUC-PR from 0.51 to 0.66</strong> — and the winner was plain logistic regression, not the gradient booster, which is worth saying out loud. SHAP attributions make every decision auditable, and the central artifact is the <strong>decision flip</strong>: applicants a traditional model rejects but the behavioural model approves.</p>
+            <p>Served through an authenticated FastAPI scoring API, consumed by both a Streamlit analyst app and a React + Three.js visualisation. Trained on synthetic data and labelled throughout as a prototype — it is not validated for production lending decisions, and the app says so.</p>
+            <div class="stack">
+              <span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Three.js</span><span class="chip">Docker</span>
+            </div>
+          </div>
+        </div>
+        <aside class="readout">
+          <div class="delta">
+            <div class="readout-label">Adding behavioural features</div>
+            <div class="delta-metric">AUC-PR</div>
+            <div class="delta-nums">
+              <span class="delta-from">0.51</span><span class="delta-arrow">→</span><span class="delta-to">0.66</span>
+            </div>
+            <div class="track"><div class="track-ghost" style="width:50.9%"></div><div class="track-fill" style="width:66.0%"></div></div>
+            <div class="track-note">held-out split · ~22% default rate</div>
+          </div>
+          <div class="facts">
+            <div class="fact"><span class="fact-k">Models compared</span><span class="fact-v">LogReg · RF · XGBoost</span></div>
+            <div class="fact"><span class="fact-k">Best of set</span><span class="fact-v">Logistic Regression</span></div>
+            <div class="fact"><span class="fact-k">Added features</span><span class="fact-v">payment consistency<br>income volatility<br>debt trend</span></div>
+            <div class="fact"><span class="fact-k">Explainability</span><span class="fact-v">SHAP, per decision</span></div>
+            <div class="fact"><span class="fact-k">Data</span><span class="fact-v">synthetic — prototype</span></div>
+          </div>
+          <a class="repo" href="https://github.com/Purvee25/credit-risk-engine">↗ credit-risk-engine</a>
+        </aside>
+      </article>
+
+      <!-- Code review bot -->
+      <article class="case">
+        <div>
+          <div class="case-head">
+            <h3 class="case-title"><a href="https://github.com/Purvee25/code-review-bot">AI Code Review Bot</a></h3>
+            <span class="verified">59 tests</span>
+          </div>
+          <p class="case-kicker">GitHub App · static analysis with LLM escalation</p>
+          <div class="case-body">
+            <p>A webhook arrives, gets its HMAC signature verified, and is queued immediately — the web process has about ten seconds to answer GitHub, while a review takes minutes. Everything past that runs in an RQ worker: fetch diff → static analysis → LLM escalation → merge → post → persist.</p>
+            <p class="pivot">
+              <span class="pivot-label">The failure model</span>
+              Every stage is best-effort except posting. Static analysis failing does not cost the LLM pass; the LLM failing does not cost the static findings. <strong>A partial review beats none.</strong> Only an unusable diff or a rejected post fails the job — and the database row records why, either way.
+            </p>
+            <div class="stack">
+              <span class="chip">FastAPI</span><span class="chip">RQ</span><span class="chip">SQLAlchemy</span><span class="chip">PostgreSQL</span><span class="chip">GitHub App JWT</span><span class="chip">Docker Compose</span>
+            </div>
+          </div>
+        </div>
+        <aside class="readout">
+          <div class="facts">
+            <div class="fact"><span class="fact-k">Webhook budget</span><span class="fact-v">~10 s → queue</span></div>
+            <div class="fact"><span class="fact-k">Auth</span><span class="fact-v">HMAC verify +<br>App JWT → install token</span></div>
+            <div class="fact"><span class="fact-k">Degradation</span><span class="fact-v">partial, per stage</span></div>
+            <div class="fact"><span class="fact-k">Config</span><span class="fact-v">pydantic-settings</span></div>
+            <div class="fact"><span class="fact-k">Test suite</span><span class="fact-v"><span class="win">59 passing</span></span></div>
+          </div>
+          <a class="repo" href="https://github.com/Purvee25/code-review-bot">↗ code-review-bot</a>
+        </aside>
+      </article>
+
+      <!-- FlashQueue -->
+      <article class="case">
+        <div>
+          <div class="case-head">
+            <h3 class="case-title">FlashQueue</h3>
+            <span class="verified">30 tests · stack healthy</span>
+          </div>
+          <p class="case-kicker">Flash-sale platform that cannot oversell under concurrent load</p>
+          <div class="case-body">
+            <p>Buyers enter a virtual waiting room, get admitted in batches by a standalone scheduler process, and inventory is allocated through an <strong>atomic Redis Lua script</strong> — so simultaneous buyers can't drive stock below zero, which is the failure every naive read-then-decrement implementation ships with.</p>
+            <p class="pivot">
+              <span class="pivot-label">How the claim is tested</span>
+              Not with mocks. The suite stands up <strong>real Postgres and Redis</strong>, signs up 150 buyers, and fires their reservations concurrently at a limited drop — because the thing under test is that the Lua script is atomic, and a fake Redis would only prove the mock's semantics. The schema is built by running the actual migrations, so every run also proves those still apply to an empty database.
+            </p>
+            <div class="stack">
+              <span class="chip">FastAPI async</span><span class="chip">Redis + Lua</span><span class="chip">PostgreSQL</span><span class="chip">Alembic</span><span class="chip">React + Vite</span><span class="chip">JWT</span><span class="chip">Docker</span>
+            </div>
+          </div>
+        </div>
+        <aside class="readout">
+          <div class="facts">
+            <div class="fact"><span class="fact-k">Oversell guarantee</span><span class="fact-v">atomic Lua decrement</span></div>
+            <div class="fact"><span class="fact-k">Concurrency test</span><span class="fact-v">150 buyers, real Redis</span></div>
+            <div class="fact"><span class="fact-k">Queue</span><span class="fact-v">Redis sorted set</span></div>
+            <div class="fact"><span class="fact-k">Admission</span><span class="fact-v">batched, separate<br>worker process</span></div>
+            <div class="fact"><span class="fact-k">Setup</span><span class="fact-v">one compose command</span></div>
+          </div>
+        </aside>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <div class="section-head"><h2>Reproduce it</h2></div>
+    <div class="repro">
+      <div class="repro-copy">
+        <p>Numbers on a portfolio are worth what it costs to check them. Every figure above came out of a clean run on <strong>23 August 2026</strong> — test suites, model evaluation and live services, not a screenshot from months ago.</p>
+        <p>DriftLogg's dashboard boots with the trained model on disk, so it serves real predictions rather than falling back to the baseline. FlashQueue's stack comes up on Postgres and Redis with migrations applied. StressKYC regenerates its own chart and report from scratch.</p>
+        <p>If a number here can't be reproduced from the repo, treat it as a bug and tell me.</p>
+      </div>
+      <div class="term"><span class="c"># driftlogg</span>
+pytest                       <span class="ok">150 passed</span>
+curl :8000/health            <span class="ok">model_loaded: true</span>
+
+<span class="c"># data-analyst-agent</span>
+pytest                       <span class="ok">102 passed</span>
+
+<span class="c"># code-review-bot</span>
+pytest                       <span class="ok">59 passed</span>
+
+<span class="c"># credit-risk-engine</span>
+pytest                       <span class="ok">50 passed</span>
+python evaluate.py           <span class="ok">6 figures written</span>
+
+<span class="c"># flashqueue</span>
+docker compose up -d         <span class="ok">4/4 healthy</span>
+pytest                       <span class="ok">30 passed</span>
+
+<span class="c"># stresskyc</span>
+python run.py                <span class="ok">report.json + chart</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell">
+    <div class="section-head"><h2>Also built</h2></div>
+    <div class="more">
+      <div class="more-item">
+        <h3>Multimodal ICU Fall-Risk Prediction</h3>
+        <p>Fuses vision-based pose estimation, pressure sensors and physiological signals (HR, SpO₂) into a single fall-risk probability using attention-based CNN-LSTM. Beat single-modality baselines on both accuracy and false-alarm rate, and delivers real-time MQTT alerts to nursing stations — a deployed pipeline on a Raspberry Pi, not a notebook.</p>
+        <p class="more-meta">TensorFlow · PyTorch · OpenCV · MQTT · Raspberry Pi</p>
+      </div>
+      <div class="more-item">
+        <h3>PAISA</h3>
+        <p>Personal finance app for Indian college students that predicts the date you'll run out of money, fingerprints your spending personality across eight dimensions, and answers questions in Hinglish with your real transaction data in context.</p>
+        <p class="more-meta">React · TypeScript · FastAPI · Supabase · Claude API</p>
+      </div>
+      <div class="more-item">
+        <h3>Automated Resume Shortlisting</h3>
+        <p>NLP pipeline that parses résumés, matches them semantically against job descriptions, and ranks candidates with a Random Forest classifier — cutting manual screening time. Next.js front end, clean production build.</p>
+        <p class="more-meta">Python · NLP · MySQL · Next.js</p>
+      </div>
+      <div class="more-item">
+        <h3>LoyaltyPro</h3>
+        <p>Churn model over transaction and behavioural data that surfaces at-risk accounts for proactive retention offers, productionised behind a Flask API with a dashboard for business users. Selected for TechForce Academy's industry collaboration programme.</p>
+        <p class="more-meta">scikit-learn · Flask · Pandas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shell two-col">
+    <div>
+      <div class="section-head"><h2>Experience</h2></div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Cloud &amp; CRM Analytics Intern</h3>
+          <span class="entry-when">Aug – Nov 2025 · Remote</span>
+        </div>
+        <p class="entry-org">Techforce</p>
+        <ul>
+          <li>Automated Salesforce workflows with rule-based lead scoring and email automation, cutting manual effort by roughly 30%.</li>
+          <li>Shipped applied ML features — predictive lead scoring and smart-reply suggestions — into a live business workflow.</li>
+          <li>Built dashboards and engagement reports that improved campaign targeting and customer segmentation.</li>
+          <li>Worked with engineering on feature testing and requirements under Agile release cycles.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>AI/ML Virtual Intern</h3>
+          <span class="entry-when">Apr – Jun 2025 · Remote</span>
+        </div>
+        <p class="entry-org">Google · via AICTE &amp; Edu Skills</p>
+        <ul>
+          <li>Ten-week programme in supervised learning, NLP and computer vision, building and evaluating models in Python and TensorFlow under Google Developer mentorship.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>B.Tech, Computer Science — AI &amp; Machine Learning</h3>
+          <span class="entry-when">2023 – 2027</span>
+        </div>
+        <p class="entry-org">SRM Institute of Science and Technology, Kattankulathur</p>
+        <ul>
+          <li>CGPA 9.07 / 10. Coursework in data structures and algorithms, DBMS, computer networks, OOP and machine learning.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-head"><h2>Toolkit</h2></div>
+      <div class="skills">
+        <div class="skill-group">
+          <div class="eyebrow">Languages</div>
+          <div class="skill-list">Python · SQL · Java · C++ · C · TypeScript</div>
+        </div>
+        <div class="skill-group">
+          <div class="eyebrow">Machine learning</div>
+          <div class="skill-list">PyTorch · TensorFlow · scikit-learn · XGBoost · LightGBM · SHAP · OpenCV · CNN-LSTM · attention fusion</div>
+        </div>
+        <div class="skill-group">
+          <div class="eyebrow">LLM &amp; agents</div>
+          <div class="skill-list">Claude API · Ollama · MCP · retrieval · prompt design · critic and eval loops · schema-constrained output</div>
+        </div>
+        <div class="skill-group">
+          <div class="eyebrow">Backend</div>
+          <div class="skill-list">FastAPI · Flask · REST · SQLAlchemy · Alembic · RQ · Redis · PostgreSQL · MySQL</div>
+        </div>
+        <div class="skill-group">
+          <div class="eyebrow">Frontend</div>
+          <div class="skill-list">React · Next.js · Vite · Three.js · Tailwind · Streamlit</div>
+        </div>
+        <div class="skill-group">
+          <div class="eyebrow">Ship</div>
+          <div class="skill-list">Docker · Docker Compose · GitHub Actions · pytest · AWS · Oracle Cloud · Raspberry Pi · MQTT</div>
+        </div>
+        <div class="skill-group">
+          <div class="eyebrow">Certified</div>
+          <div class="skill-list">SAP S/4HANA Cloud Implementation Consultant · OCI 2024 Foundations Associate · AWS Generative AI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="shell">
+    <div class="contact-inner">
+      <div>
+        <h2>Looking for a team that ships models into production.</h2>
+        <p class="contact-note">Open to remote AI/ML engineering internships and new-grad roles. If you want to see how I think before we talk, start with the DriftLogg label postmortem — it's the most honest thing I've written about my own work.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:ps1780@srmist.edu.in"><span>ps1780@srmist.edu.in</span><span>EMAIL</span></a>
+        <a class="contact-link" href="https://github.com/Purvee25"><span>github.com/Purvee25</span><span>CODE</span></a>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>Purvee Singh · AI/ML engineer</span>
+      <span>All figures verified 23 Aug 2026 · set in Archivo, Source Serif 4 &amp; JetBrains Mono</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    // The meters are already at their correct widths in the markup, so the
+    // page is truthful with no JS, in a zero-size viewport, or if anything
+    // below throws. Motion is added only as an enhancement, by collapsing
+    // them and letting them grow back — never as the thing that fills them.
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) return;
+    if (!window.innerWidth || !window.innerHeight) return;
+
+    var tracks = document.querySelectorAll('.track');
+
+    tracks.forEach(function (track) {
+      track.querySelectorAll('.track-ghost, .track-fill').forEach(function (el) {
+        el.dataset.w = el.style.width;
+        el.style.width = '0%';
+        el.style.transition = 'width 900ms cubic-bezier(0.22, 0.7, 0.3, 1)';
+      });
+    });
+
+    // Observe the track, never the bars: collapsed bars have zero area and
+    // would never satisfy a non-zero threshold.
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll('.track-ghost, .track-fill').forEach(function (el) {
+          var delay = el.classList.contains('track-fill') ? 140 : 0;
+          setTimeout(function () { el.style.width = el.dataset.w; }, delay);
+        });
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.4 });
+
+    tracks.forEach(function (track) { io.observe(track); });
+
+    // Backstop: if nothing has been restored shortly after load — a viewport
+    // the observer never reports on, a bfcache restore — put them all back.
+    setTimeout(function () {
+      document.querySelectorAll('.track-ghost, .track-fill').forEach(function (el) {
+        if (el.style.width === '0%') el.style.width = el.dataset.w;
+      });
+    }, 2500);
+  })();
+</script>
+</body>
+</html>
